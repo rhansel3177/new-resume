@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Richard Hansel Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one centered column over a live constellation background; glass panels, glowing timeline rail for experience. Single dark theme by choice. */
+:root {
+  --bg: #070b14;
+  --panel: rgba(18, 26, 42, 0.62);
+  --ink: #e8eef7;
+  --muted: #93a3b8;
+  --accent: #38e8c6;
+  --accent-2: #ff8a5c;
+  --line: rgba(147, 163, 184, 0.18);
+  --font-display: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--bg); }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 16px/1.6 var(--font-display);
+  -webkit-font-smoothing: antialiased; position: relative; min-height: 100vh;
+}
+
+/* Background layers */
+.bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.5; will-change: transform; }
+.b1 { width: 46vmax; height: 46vmax; background: radial-gradient(circle, #0fb99a 0%, transparent 65%); top: -14vmax; left: -10vmax; animation: drift1 24s ease-in-out infinite alternate; }
+.b2 { width: 40vmax; height: 40vmax; background: radial-gradient(circle, #1d5fd6 0%, transparent 65%); bottom: -16vmax; right: -8vmax; animation: drift2 30s ease-in-out infinite alternate; }
+.b3 { width: 28vmax; height: 28vmax; background: radial-gradient(circle, #ff6a3d 0%, transparent 68%); top: 40%; left: 55%; opacity: 0.28; animation: drift3 36s ease-in-out infinite alternate; }
+@keyframes drift1 { to { transform: translate(14vmax, 10vmax) scale(1.15); } }
+@keyframes drift2 { to { transform: translate(-12vmax, -9vmax) scale(1.1); } }
+@keyframes drift3 { to { transform: translate(-16vmax, 8vmax) scale(0.9); } }
+.grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px; opacity: 0.35;
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+}
+#net { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Content */
+.wrap { position: relative; z-index: 1; max-width: 920px; margin: 0 auto; padding: 72px 20px 80px; display: flex; flex-direction: column; gap: 56px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.hero { display: flex; flex-direction: column; gap: 18px; }
+.tag { font: 500 0.8rem var(--font-mono); color: var(--accent); letter-spacing: 0.08em; display: inline-flex; align-items: center; gap: 10px; }
+.tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+h1 {
+  margin: 0; font-weight: 700; font-size: clamp(2.8rem, 9vw, 5.4rem); line-height: 0.98; letter-spacing: -0.03em; text-wrap: balance;
+  background: linear-gradient(100deg, #ffffff 30%, var(--accent) 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.sub { margin: 0; max-width: 40rem; color: var(--muted); font-size: 1.15rem; font-weight: 300; }
+.sub b { color: var(--ink); font-weight: 500; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; text-decoration: none; font-weight: 500; font-size: 0.95rem;
+  border: 1px solid var(--line); color: var(--ink); background: var(--panel); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+.btn:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 28px -10px var(--accent); }
+.btn.primary { background: var(--accent); color: #04211b; border-color: transparent; }
+.btn small { font: 400 0.8rem var(--font-mono); opacity: 0.75; }
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.stat b { display: block; font-size: 2rem; font-weight: 600; line-height: 1.1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 0.85rem; color: var(--muted); }
+.stat:nth-child(even) b { color: var(--accent-2); }
+
+h2 { font: 500 0.8rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.16em; color: var(--muted); margin: 0 0 22px; display: flex; align-items: center; gap: 14px; }
+h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+
+.rail { position: relative; display: flex; flex-direction: column; gap: 20px; padding-left: 30px; }
+.rail::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--accent), var(--accent-2), transparent); border-radius: 2px; }
+.job { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.job::before { content: ""; position: absolute; left: -30px; top: 28px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); box-shadow: 0 0 14px var(--accent); }
+.job-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; }
+h3 { margin: 0; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; }
+.when { font: 400 0.8rem var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.org { margin: 2px 0 14px; color: var(--muted); font-size: 0.95rem; }
+.org b { color: var(--accent); font-weight: 500; }
+ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 9px; }
+li::marker { color: var(--accent); }
+.num { font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; }
+.win { display: inline-block; font: 500 0.72rem/1 var(--font-mono); padding: 4px 8px; margin-right: 6px; border-radius: 999px; color: #1a0c05; background: var(--accent-2); vertical-align: 1px; }
+
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.card h3 { font-size: 1.1rem; margin-bottom: 2px; }
+.card .when { margin-bottom: 12px; display: block; }
+
+.skills { display: grid; gap: 16px; }
+.skill-row { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 8px 16px; align-items: start; }
+.skill-row dt { font: 500 0.8rem/1.9 var(--font-mono); color: var(--muted); }
+.skill-row dd { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: 0.85rem; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.04); transition: border-color .2s, color .2s; }
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.skills-wrap { margin: 0; }
+
+footer { color: var(--muted); font: 400 0.8rem var(--font-mono); text-align: center; }
+
+@media (max-width: 760px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols { grid-template-columns: 1fr; }
+  .skill-row { grid-template-columns: 1fr; }
+  .wrap { padding-top: 48px; gap: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blob { animation: none; }
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
+@media print {
+  body, html { background: #fff; color: #000; }
+  .bg { display: none; }
+  .job, .card, .stat, .btn { background: #fff; border-color: #bbb; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  h1 { color: #000; background: none; }
+  .num { color: #000; }
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="grid"></div>
+  <canvas id="net"></canvas>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="tag">SOFTWARE ENGINEER · DALLAS, TX</span>
+    <h1>Richard Hansel</h1>
+    <p class="sub">Specialist Software Engineer at <b>Charles Schwab</b>. Full-stack developer who ships features for Client Reporting Technology, from Java APIs to the UI, and wins hackathons doing it.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:richardhansel39@gmail.com">Email <small>richardhansel39@gmail.com</small></a>
+      <a class="btn" href="tel:+15125668848">Call <small>(512) 566-8848</small></a>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="Highlights">
+    <div class="stat"><b>$100K</b><span>cost savings from a hackathon portal</span></div>
+    <div class="stat"><b>95%</b><span>fewer support incidents</span></div>
+    <div class="stat"><b>75%</b><span>faster document creation (8s to 2s)</span></div>
+    <div class="stat"><b>3</b><span>hackathon and NERDathon wins</span></div>
+  </section>
+
+  <section aria-labelledby="exp-h">
+    <h2 id="exp-h">Experience</h2>
+    <div class="rail">
+      <article class="job">
+        <div class="job-head"><h3>Specialist Software Engineer</h3><span class="when">Mar 2025 – present</span></div>
+        <p class="org"><b>Charles Schwab</b> · Southlake, TX</p>
+        <ul>
+          <li><span class="win">#1</span>Client Reporting Technology Hackathon: built a mailing collaboration feature with shared ownership and real-time editing, reducing order restarts and keeping workflows continuous.</li>
+          <li><span class="win">#2</span>Client Reporting Technology Hackathon: built a Distributed Communications portal page for real-time user tracking and custom attribute monitoring, delivering about <span class="num">$100K</span> in savings and cutting support incidents by <span class="num">95%</span>.</li>
+          <li>Led end-to-end implementation of ANNEX upload recipient functionality, making the Distributed Communications team the first to complete Account Number Expansion requirements.</li>
+          <li>Implemented full-stack insertion logic for a new enclosure page in Distributed Communications, including backend API development and frontend UI integration.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head"><h3>Associate Software Engineer</h3><span class="when">Jan 2024 – Mar 2025</span></div>
+        <p class="org"><b>Charles Schwab</b> · Southlake, TX</p>
+        <ul>
+          <li><span class="win">#1</span>Schwab NERDathon: pitched a Teen Investor Account for ages 13 to 17 and secured executive approval for a 2027 launch.</li>
+          <li>Migrated Email Subject Line from Exstream, cutting document creation time by <span class="num">75%</span> (8s to 2s).</li>
+          <li>Coordinated the end-of-year release 24.12.1, validating defects between developers and QA to hold a <span class="num">575+</span> release change score before production deployment.</li>
+          <li>Resolved <span class="num">64</span> SonarQube code smells across DCP backend repositories, reaching a minimum B rating.</li>
+          <li>Developed a JMeter script covering <span class="num">20</span> endpoints, reducing testing time by <span class="num">50%</span> and ensuring performance reliability.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head"><h3>Software Engineer Intern</h3><span class="when">Jun 2023 – Aug 2023</span></div>
+        <p class="org"><b>Charles Schwab</b> · Westlake, TX</p>
+        <ul>
+          <li>Developed <span class="num">3</span> API endpoints to retrieve thousands of clients' records using brokerage, bank, and customer IDs.</li>
+          <li>Used Design Manager in OpenText Exstream to produce <span class="num">10</span> professional-grade bank and brokerage letters.</li>
+          <li>Delivered <span class="num">20</span> PowerPoint slides proposing UI enhancements for the Schwab Brokerage App to <span class="num">5</span> senior stakeholders.</li>
+          <li>Ran QA validation of <span class="num">50</span> test cases against the API endpoints using Postman and Swagger.</li>
+          <li>Wrote unit tests with JUnit confirming <span class="num">100%</span> of API responses matched expected results.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="lead-h">
+    <h2 id="lead-h">Leadership</h2>
+    <article class="card">
+      <div class="job-head"><h3>President, Indonesian Student Association (PERMIAS)</h3></div>
+      <span class="when">Jul 2022 – May 2023 · Georgia Tech, Atlanta, GA</span>
+      <ul>
+        <li>Secured <span class="num">$8,960</span> in company sponsorships for the annual Indonesian Cultural Night, which reached <span class="num">300</span> attendees.</li>
+        <li>Started professional development workshops for about <span class="num">50</span> members, with Indonesian CEOs and tech executives as guest speakers.</li>
+        <li>Led <span class="num">12</span> executive members through weekly meetings on fundraising and event planning.</li>
+        <li>Met with the Indonesian Ambassador to the United States, gaining support for the event and the exhibition of <span class="num">30</span> rare, historically significant Indonesian artifacts.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section aria-labelledby="proj-h">
+    <h2 id="proj-h">Projects</h2>
+    <div class="cols">
+      <article class="card">
+        <h3>CS-1301 Tutoring Website</h3>
+        <span class="when">Jan – May 2023</span>
+        <ul>
+          <li>Built a tutoring system for CS 1301: Intro to Python with React and a Node server, serving <span class="num">10,000</span> students.</li>
+          <li>Integrated the architecture with Georgia Tech's Single Sign On to protect data.</li>
+          <li>Limited each problem to <span class="num">10</span> attempts to optimize submission storage.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Tower-Defense Game</h3>
+        <span class="when">Jan – May 2022</span>
+        <ul>
+          <li>Developed a single-player mobile tower-defense game in Java and Android Studio within <span class="num">5</span> months.</li>
+          <li>Designed a user-friendly interface that averaged <span class="num">25</span> minutes of playtime per user.</li>
+          <li>Designed <span class="num">4</span> types of guards, each with unique abilities.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="skills-h">
+    <h2 id="skills-h">Skills</h2>
+    <dl class="skills skills-wrap">
+      <div class="skill-row"><dt>Languages</dt><dd><span class="chip">Java</span><span class="chip">C#</span><span class="chip">C/C++</span><span class="chip">Python</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></dd></div>
+      <div class="skill-row"><dt>Frameworks</dt><dd><span class="chip">Spring Boot</span><span class="chip">.NET Core</span><span class="chip">Angular</span><span class="chip">React</span></dd></div>
+      <div class="skill-row"><dt>Databases</dt><dd><span class="chip">SQL Server</span><span class="chip">MySQL</span><span class="chip">MongoDB</span></dd></div>
+      <div class="skill-row"><dt>Testing and security</dt><dd><span class="chip">Postman</span><span class="chip">Bruno</span><span class="chip">JMeter</span><span class="chip">SonarQube</span><span class="chip">Veracode</span></dd></div>
+      <div class="skill-row"><dt>Build and source control</dt><dd><span class="chip">Maven</span><span class="chip">Git</span><span class="chip">Bamboo</span><span class="chip">GitHub</span><span class="chip">Bitbucket</span></dd></div>
+      <div class="skill-row"><dt>Fundamentals</dt><dd><span class="chip">REST API</span><span class="chip">OOP</span><span class="chip">Data Structures</span></dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="edu-h">
+    <h2 id="edu-h">Education</h2>
+    <article class="card">
+      <div class="job-head"><h3>Georgia Institute of Technology</h3><span class="when">Aug 2021 – Dec 2023</span></div>
+      <p class="org" style="margin:2px 0 0">Bachelor of Science in Computer Science · Atlanta, GA</p>
+    </article>
+  </section>
+
+  <footer>Richard Hansel · Dallas, TX</footer>
+</div>
+
+<script>
+/* Constellation background: drifting nodes joined by faint lines; pointer attracts nearby nodes. Static frame when reduced motion is set. */
+(function () {
+  var canvas = document.getElementById("net");
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext("2d");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var w = 0, h = 0, dpr = 1, nodes = [], mouse = { x: -9999, y: -9999 };
+  var LINK = 140;
+
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var count = Math.max(28, Math.min(90, Math.round(w * h / 20000)));
+    nodes = [];
+    for (var i = 0; i < count; i++) {
+      nodes.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3, r: Math.random() * 1.6 + 0.6 });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    for (var i = 0; i < nodes.length; i++) {
+      var a = nodes[i];
+      if (!reduce) {
+        var dx = mouse.x - a.x, dy = mouse.y - a.y, d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 160 && d > 0) { a.vx += dx / d * 0.012; a.vy += dy / d * 0.012; }
+        a.vx *= 0.995; a.vy *= 0.995;
+        a.x += a.vx; a.y += a.vy;
+        if (a.x < 0 || a.x > w) a.vx *= -1;
+        if (a.y < 0 || a.y > h) a.vy *= -1;
+      }
+      for (var j = i + 1; j < nodes.length; j++) {
+        var b = nodes[j], lx = a.x - b.x, ly = a.y - b.y, dist = Math.sqrt(lx * lx + ly * ly);
+        if (dist < LINK) {
+          ctx.strokeStyle = "rgba(56, 232, 198, " + (0.22 * (1 - dist / LINK)).toFixed(3) + ")";
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = "rgba(200, 255, 245, 0.75)";
+      ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+
+  window.addEventListener("resize", function () { size(); if (reduce) draw(); });
+  window.addEventListener("pointermove", function (e) { mouse.x = e.clientX; mouse.y = e.clientY; });
+  window.addEventListener("pointerleave", function () { mouse.x = mouse.y = -9999; });
+  size(); draw();
+})();
+</script>
+</body>
+</html>
